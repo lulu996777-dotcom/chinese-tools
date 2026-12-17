@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課堂教案流程生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; color: #1a365d; }
+    p.desc { margin: 0 0 18px; color: #64748b; font-size: 0.92rem; }
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 75px; }
+    button {
+      margin-top: 16px;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2c5282; }
+    pre {
+      margin-top: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>課堂教案流程生成器</h1>
+    <p class="desc">快速規劃暖身、講解、操練與延伸活動的課堂時間分配與教學步驟。</p>
+
+    <label for="duration">單堂課時長</label>
+    <input id="duration" type="text" placeholder="例如：50 分鐘 或 100 分鐘">
+
+    <label for="level">學習者程度與人數</label>
+    <input id="level" type="text" placeholder="例如：初級 A1，一對一 或 6 人小班">
+
+    <label for="goal">本堂課教學目標（生詞／語法／任務）</label>
+    <textarea id="goal" placeholder="例如：學會點餐常用詞彙與「想＋動詞」句型，能完成簡單點餐對話"></textarea>
+
+    <button onclick="generatePrompt()">生成教案流程指令</button>
+    <pre id="output">填寫課程資訊後按「生成教案流程指令」。</pre>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const duration = document.getElementById("duration").value.trim() || "50 分鐘";
+      const level = document.getElementById("level").value.trim() || "初級外國學習者";
+      const goal = document.getElementById("goal").value.trim() || "掌握本課核心詞彙與句型並能實際運用";
+
+      const prompt = `請為我規劃一份對外華語課堂教案流程：
+
+- 課程時長：${duration}
+- 對象與型態：${level}
+- 教學目標：${goal}
+
+請依時間分配列出四個階段：
+1. 暖身與導入（Warm-up）：如何用生活情境或提問引起學生興趣
+2. 呈現與講解（Presentation）：生詞或語法如何搭配視覺/例句清楚帶出
+3. 操練與互動（Practice）：機械式操練到有意義的師生/同儕互動活動
+4. 產出與總結（Production & Wrap-up）：小任務驗收與重點回顧`;
+
+      document.getElementById("output").textContent = prompt;
+    }
+  </script>
+</body>
+</html>
