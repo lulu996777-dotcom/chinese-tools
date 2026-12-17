@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>華語教師 AI 備課工具箱</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: #1a365d;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #5a6a85;
+      font-size: 1rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      color: #1a365d;
+      margin: 30px 0 16px;
+      padding-left: 12px;
+      border-left: 4px solid #3182ce;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(49, 130, 206, 0.15);
+      border-color: #90cdf4;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge-core { background: #ebf8ff; color: #2b6cb0; }
+    .badge-custom { background: #f0fff4; color: #2f855a; }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #1a202c;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+    .btn {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #3182ce;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>華語教師 AI 備課工具箱</h1>
+      <p>專為對外華語教學設計的輕量化備課輔助系統，快速生成教學提示詞、工作單與互動練習卡。</p>
+    </header>
+
+    <h2 class="section-title">基礎必備工具（課堂核心）</h2>
+    <div class="grid">
+      <a class="card" href="vocab-prompt.html">
+        <div>
+          <span class="badge badge-core">工具 01</span>
+          <h3>生詞簡報提示詞生成器</h3>
+          <p>輸入目標生詞、學習等級與教材範圍，一鍵生成適合製作教學投影片的 AI 提示詞。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="grammar-prompt.html">
+        <div>
+          <span class="badge badge-core">工具 02</span>
+          <h3>語法點簡報提示詞生成器</h3>
+          <p>設定語法結構、教學重點與常見偏誤，自動產出結構清晰的語法簡報設計提示詞。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="visual-prompt.html">
+        <div>
+          <span class="badge badge-core">工具 03</span>
+          <h3>生詞示意表徵圖／影片提示詞</h3>
+          <p>針對抽象或具體生詞，產生無文字干擾的插畫與短片分鏡提示詞，輔助視覺化教學。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="textbook-compare.html">
+        <div>
+          <span class="badge badge-core">工具 04</span>
+          <h3>教材比對與等級查詢庫</h3>
+          <p>提供快速詞彙篩選與華語等級比對連結，協助教師備課時掌握詞彙難度不超綱。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="info-gap.html">
+        <div>
+          <span class="badge badge-core">工具 05</span>
+          <h3>Information Gap 工作單生成器</h3>
+          <p>快速排版 A／B 雙人資訊差任務單，支援一鍵列印與複製，提升課堂口語互動率。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">進階自創工具（教學痛點解決）</h2>
+    <div class="grid">
+      <a class="card" href="tone-practice.html">
+        <div>
+          <span class="badge badge-custom">自創 A</span>
+          <h3>聲調與拼音對比練習卡</h3>
+          <p>針對外國學習者易混淆的聲調組合，自動生成辨音與朗讀練習題卡。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="roleplay-cards.html">
+        <div>
+          <span class="badge badge-custom">自創 B</span>
+          <h3>生活情境角色扮演任務卡</h3>
+          <p>隨機抽取食、衣、住、行等真實情境，產出對話任務與關鍵句型提示。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+
+      <a class="card" href="hanzi-tips.html">
+        <div>
+          <span class="badge badge-custom">自創 C</span>
+          <h3>漢字部件與偏誤提醒卡</h3>
+          <p>拆解易混淆字形與部件結構，幫助學生建立正確漢字記憶並減少書寫偏誤。</p>
+        </div>
+        <span class="btn">開啟工具 →</span>
+      </a>
+    </div>
+
+    <footer>
+      <p>匿名評選展示頁面・無個人識別資訊</p>
+    </footer>
+  </div>
+</body>
+</html>
