@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情境對話腳本生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; color: #1a365d; }
+    p.desc { margin: 0 0 18px; color: #64748b; font-size: 0.92rem; }
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; }
+    button {
+      margin-top: 16px;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2c5282; }
+    pre {
+      margin-top: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>情境對話腳本生成器</h1>
+    <p class="desc">依生活場景、角色與程度，快速產出自然口語的華語對話腳本指令。</p>
+
+    <label for="scene">生活情境</label>
+    <input id="scene" type="text" placeholder="例如：在飲料店點餐、搭公車問路、在超商買東西">
+
+    <label for="roles">對話角色</label>
+    <input id="roles" type="text" placeholder="例如：店員與外國學生">
+
+    <label for="level">語言程度</label>
+    <select id="level">
+      <option value="初級（A1）">初級（A1）</option>
+      <option value="基礎進階（A2）">基礎進階（A2）</option>
+      <option value="中級（B1）">中級（B1）</option>
+    </select>
+
+    <label for="target">必須包含的詞彙或句型</label>
+    <textarea id="target" placeholder="例如：我要一杯……、甜度、冰塊、多少錢"></textarea>
+
+    <button onclick="generatePrompt()">生成對話腳本指令</button>
+    <pre id="output">填寫情境與角色後按「生成對話腳本指令」。</pre>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const scene = document.getElementById("scene").value.trim() || "日常生活情境";
+      const roles = document.getElementById("roles").value.trim() || "角色 A 與角色 B";
+      const level = document.getElementById("level").value;
+      const target = document.getElementById("target").value.trim() || "自然實用的日常口語";
+
+      const prompt = `請為我撰寫一段符合台灣日常口語的對外華語情境對話腳本：
+
+- 情境：${scene}
+- 角色：${roles}
+- 程度：${level}
+- 需融入的詞彙或句型：${target}
+
+請提供：
+1. 6～10 句自然、貼近真實生活的對話（附注音或拼音與英文翻譯）
+2. 對話中 3～4 個關鍵詞彙或句型的小補充
+3. 一個簡短的課堂角色扮演任務提示`;
+
+      document.getElementById("output").textContent = prompt;
+    }
+  </script>
+</body>
+</html>
