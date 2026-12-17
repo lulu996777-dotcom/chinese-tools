@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漢字部件與偏誤提醒生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; color: #1a365d; }
+    p.desc { margin: 0 0 18px; color: #64748b; font-size: 0.92rem; }
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 0.92rem; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; }
+    button {
+      margin-top: 16px;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2c5282; }
+    pre {
+      margin-top: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>漢字部件與偏誤提醒生成器</h1>
+    <p class="desc">協助整理漢字部件拆解、筆畫與外國學習者常見書寫偏誤提醒。</p>
+
+    <label for="chars">目標漢字清單</label>
+    <input id="chars" type="text" placeholder="例如：睡、喝、想、學、謝">
+
+    <label for="notes">補充提醒或已知偏誤（選填）</label>
+    <textarea id="notes" placeholder="例如：提醒學生注意部件結構與筆畫細節，避免混淆形近字"></textarea>
+
+    <button onclick="generatePrompt()">生成漢字教學指令</button>
+    <pre id="output">輸入目標漢字後按「生成漢字教學指令」。</pre>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const chars = document.getElementById("chars").value.trim() || "請填入目標漢字";
+      const notes = document.getElementById("notes").value.trim() || "請針對外國初學者容易寫錯或混淆的地方給予提醒";
+
+      const prompt = `你是一位對外華語漢字教學專家，請針對以下漢字為非華語圈外國學習者整理教學重點：
+
+目標漢字：${chars}
+補充要求：${notes}
+
+請針對每個字提供：
+1. 部件拆解與結構說明（例如左右結構、上下結構、包含哪些部件）
+2. 總筆畫數與關鍵書寫順序提醒
+3. 外國學習者常見的書寫或形近字偏誤提醒
+4. 簡短好記的聯想記憶法（繁體字為主）`;
+
+      document.getElementById("output").textContent = prompt;
+    }
+  </script>
+</body>
+</html>
