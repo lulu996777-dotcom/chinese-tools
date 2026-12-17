@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生詞示意表徵圖／影片提示詞生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; color: #1a365d; }
+    p.desc { font-size: 0.92rem; color: #64748b; margin-top: 0; }
+    label { display: block; font-weight: bold; margin: 14px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; }
+    .btn-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary { background: #3182ce; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    #output {
+      margin-top: 18px;
+      min-height: 220px;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    .toast {
+      display: none;
+      color: #2f855a;
+      font-size: 0.88rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>生詞示意表徵圖／影片提示詞生成器</h1>
+    <p class="desc">為華語生詞生成乾淨、無文字干擾的圖像或短片示意提示詞，方便課堂視覺化教學。</p>
+
+    <label for="word">生詞或動作詞彙</label>
+    <input id="word" type="text" placeholder="例如：迷路、排隊、打折、借錢">
+
+    <label for="type">輸出類型</label>
+    <select id="type">
+      <option value="靜態示意插畫（適合生詞閃卡／投影片）">靜態示意插畫（適合生詞閃卡／投影片）</option>
+      <option value="短片動作示意（適合動態語意理解／短影音）">短片動作示意（適合動態語意理解／短影音）</option>
+    </select>
+
+    <label for="style">視覺風格</label>
+    <select id="style">
+      <option value="乾淨可愛的扁平卡通插畫，淺色背景，畫面中不要出現任何文字或符號">乾淨扁平卡通插畫（無文字干擾）</option>
+      <option value="溫暖日系手繪插畫風格，柔和光影，畫面中不要出現任何文字">溫暖手繪插畫風格（無文字干擾）</option>
+      <option value="寫實生活攝影風格，自然光線，主體清晰">寫實生活攝影風格</option>
+    </select>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateVisualPrompt()">生成表徵提示詞</button>
+      <button class="btn-secondary" onclick="copyVisual()">一鍵複製結果</button>
+    </div>
+
+    <label for="output">生成的圖像／影片提示詞</label>
+    <textarea id="output" readonly placeholder="點擊「生成表徵提示詞」後，這裡會出現可用提示詞..."></textarea>
+    <div id="toast" class="toast">已複製到剪貼簿！</div>
+  </div>
+
+  <script>
+    function generateVisualPrompt() {
+      const word = document.getElementById('word').value.trim();
+      const type = document.getElementById('type').value;
+      const style = document.getElementById('style').value;
+
+      if (!word) {
+        alert('請先輸入生詞或動作詞彙！');
+        return;
+      }
+
+      const text =
+`【教學用途】${type}
+【目標詞彙】${word}
+
+【中文圖像／影片生成提示詞】
+請描繪一個清楚表現「${word}」語意的畫面。視覺風格為：${style}。構圖聚焦在主要角色與核心動作或情境線索，背景簡潔不雜亂，讓非母語學習者看一眼就能推測詞彙含義。
+
+【英文圖像／影片生成提示詞（方便貼入生圖／生影片工具）】
+An educational illustration depicting the meaning of "${word}" in Mandarin Chinese learning. Style: ${
+  style.includes('扁平') ? 'clean flat vector cartoon illustration, soft light background, no text, no letters, no watermark.' :
+  style.includes('手繪') ? 'warm hand-drawn illustration, gentle lighting, uncluttered background, no text, no letters.' :
+  'natural realistic photography, soft daylight, clear subject focus, no text overlays.'
+}`;
+
+      document.getElementById('output').value = text;
+    }
+
+    function copyVisual() {
+      const output = document.getElementById('output');
+      if (!output.value) return;
+      output.select();
+      navigator.clipboard.writeText(output.value);
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+  </script>
+</body>
+</html>
