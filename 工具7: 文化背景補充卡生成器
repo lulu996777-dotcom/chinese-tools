@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化背景補充卡生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; color: #1a365d; }
+    p.desc { font-size: 0.92rem; color: #64748b; margin-top: 0; }
+    label { display: block; font-weight: bold; margin: 14px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; }
+    .btn-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary { background: #3182ce; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    #output {
+      margin-top: 18px;
+      min-height: 220px;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    .toast {
+      display: none;
+      color: #2f855a;
+      font-size: 0.88rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>文化背景補充卡生成器</h1>
+    <p class="desc">輸入生活文化話題與學生程度，快速生成客觀、易懂且貼近日常的文化補充卡指令。</p>
+
+    <label for="cultureTopic">文化主題或生活現象</label>
+    <input id="cultureTopic" type="text" placeholder="例如：台灣夜市與小吃文化、送禮與拜訪禮儀、節慶習俗">
+
+    <label for="level">學習者程度</label>
+    <select id="level">
+      <option value="TOCFL A1（基礎入門）">TOCFL A1（基礎入門）</option>
+      <option value="TOCFL A2（進階基礎）">TOCFL A2（進階基礎）</option>
+      <option value="TOCFL B1（中級）">TOCFL B1（中級）</option>
+    </select>
+
+    <label for="goal">課堂延伸目標</label>
+    <select id="goal">
+      <option value="幫助外國學習者理解在地生活習慣，避免跨文化誤解">理解在地生活習慣與禮儀</option>
+      <option value="引導學生分享自己家鄉的文化經驗，進行簡單口說交流">帶動跨文化口說分享與討論</option>
+    </select>
+
+    <label for="extraNote">補充提醒（選填）</label>
+    <textarea id="extraNote" rows="2" placeholder="例如：說明請簡明、避免艱深專有名詞、保持客觀友善"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateCulturePrompt()">生成文化補充卡指令</button>
+      <button class="btn-secondary" onclick="copyResult()">一鍵複製結果</button>
+    </div>
+
+    <label for="output">生成的 AI 文化補充卡指令</label>
+    <textarea id="output" readonly placeholder="點擊「生成文化補充卡指令」後，這裡會出現完整指令..."></textarea>
+    <div id="toast" class="toast">已複製到剪貼簿！</div>
+  </div>
+
+  <script>
+    function generateCulturePrompt() {
+      const cultureTopic = document.getElementById('cultureTopic').value.trim() || '台灣日常生活文化';
+      const level = document.getElementById('level').value;
+      const goal = document.getElementById('goal').value;
+      const extraNote = document.getElementById('extraNote').value.trim() || '敘述客觀友善、重點分明、適合放入簡報或補充卡';
+
+      const promptText =
+`你是一位熟悉跨文化溝通的對外華語教師，請為【${level}】的非華語圈外國學習者設計一張「文化背景補充卡」內容。
+
+【文化主題與目標】
+- 文化主題：${cultureTopic}
+- 教學目標：${goal}
+- 補充要求：${extraNote}
+
+【補充卡內容架構】
+1. 文化現象簡介：用簡短清楚的中文說明這個文化現象在生活中的常見樣貌（控制在符合學生程度的詞彙範圍內，並附上簡潔英文輔助說明）。
+2. 實用生活小提醒：列出 2～3 點外國朋友在實際生活中可能會遇到或需要注意的小細節。
+3. 課堂討論小問題：提供 2 個簡短的提問（附拼音與英文提示），讓教師能在課堂上引導學生開口分享。`;
+
+      document.getElementById('output').value = promptText;
+    }
+
+    function copyResult() {
+      const output = document.getElementById('output');
+      if (!output.value) return;
+      output.select();
+      navigator.clipboard.writeText(output.value);
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+  </script>
+</body>
+</html>
