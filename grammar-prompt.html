@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語法點簡報提示詞生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; color: #1a365d; }
+    p.desc { font-size: 0.92rem; color: #64748b; margin-top: 0; }
+    label { display: block; font-weight: bold; margin: 14px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; }
+    .btn-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary { background: #3182ce; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    #output {
+      margin-top: 18px;
+      min-height: 220px;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    .toast {
+      display: none;
+      color: #2f855a;
+      font-size: 0.88rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>語法點簡報提示詞生成器</h1>
+    <p class="desc">輸入目標語法點、句型結構與常見偏誤，生成適合教學使用的語法簡報提示詞。</p>
+
+    <label for="grammar">語法點名稱</label>
+    <input id="grammar" type="text" placeholder="例如：把字句、正在、……的時候">
+
+    <label for="pattern">基本句型結構</label>
+    <input id="pattern" type="text" placeholder="例如：主詞 ＋ 把 ＋ 受詞 ＋ 動詞 ＋ 補語／其他成分">
+
+    <label for="level">學習者程度</label>
+    <select id="level">
+      <option value="TOCFL A1（基礎入門）">TOCFL A1（基礎入門）</option>
+      <option value="TOCFL A2（進階基礎）">TOCFL A2（進階基礎）</option>
+      <option value="TOCFL B1（中級）">TOCFL B1（中級）</option>
+      <option value="TOCFL B2（中高階）">TOCFL B2（中高階）</option>
+    </select>
+
+    <label for="error">學習者常見偏誤或注意事項（選填）</label>
+    <textarea id="error" rows="2" placeholder="例如：容易忘記動詞後面要有其他成分，或受詞位置放錯"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateGrammarPrompt()">生成語法簡報提示詞</button>
+      <button class="btn-secondary" onclick="copyGrammar()">一鍵複製結果</button>
+    </div>
+
+    <label for="output">生成的 AI 提示詞</label>
+    <textarea id="output" readonly placeholder="點擊「生成語法簡報提示詞」後，這裡會出現完整指令..."></textarea>
+    <div id="toast" class="toast">已複製到剪貼簿！</div>
+  </div>
+
+  <script>
+    function generateGrammarPrompt() {
+      const grammar = document.getElementById('grammar').value.trim();
+      const pattern = document.getElementById('pattern').value.trim() || '依該語法點常見用法呈現';
+      const level = document.getElementById('level').value;
+      const error = document.getElementById('error').value.trim() || '請整理初學者常見語序與使用條件偏誤';
+
+      if (!grammar) {
+        alert('請先輸入語法點名稱！');
+        return;
+      }
+
+      const text =
+`你是一位經驗豐富的對外華語教師，擅長用清楚的結構、生活情境與循序漸進的練習設計語法簡報。
+請為【${level}】的非華語圈外國學習者設計一份關於「${grammar}」的語法教學簡報大綱。
+
+【句型結構】
+${pattern}
+
+【常見偏誤提醒】
+${error}
+
+【簡報架構要求】
+1. 情境導入：先給 1～2 句貼近日常生活的原創對話或情境，讓學生從語境猜測意思（避免直接丟艱深術語）。
+2. 結構拆解：清楚呈現句型組成與語用條件，並標註拼音。
+3. 例句示範：提供 3 句由淺入深的原創例句，難度嚴格符合等級，不超綱。
+4. 偏誤診斷：列出 2 組常見錯誤示範與正確修改對比。
+5. 課堂練習：設計 3 題填空或句型重組練習，並附上簡短口說引導問題。`;
+
+      document.getElementById('output').value = text;
+    }
+
+    function copyGrammar() {
+      const output = document.getElementById('output');
+      if (!output.value) return;
+      output.select();
+      navigator.clipboard.writeText(output.value);
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+  </script>
+</body>
+</html>
