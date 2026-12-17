@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化背景補充卡生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    a.back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #3182ce;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; color: #1a365d; }
+    p.desc { margin: 0 0 18px; color: #64748b; font-size: 0.92rem; }
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 75px; }
+    button {
+      margin-top: 16px;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2c5282; }
+    pre {
+      margin-top: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← 返回備課工具箱首頁</a>
+    <h1>文化背景補充卡生成器</h1>
+    <p class="desc">生成客觀、友善且貼近生活的文化補充卡與跨文化討論問題。</p>
+
+    <label for="topic">文化主題</label>
+    <input id="topic" type="text" placeholder="例如：台灣夜市與小吃文化、送禮與稱呼習慣、大眾運輸禮儀">
+
+    <label for="level">學生程度</label>
+    <select id="level">
+      <option value="初級（以英文或簡單華語輔助說明）">初級（以英文或簡單華語輔助說明）</option>
+      <option value="中級（以淺顯華語為主）">中級（以淺顯華語為主）</option>
+    </select>
+
+    <label for="focus">想帶出的生活觀察重點（選填）</label>
+    <textarea id="focus" placeholder="例如：幫助外國學生理解在地習慣背後的貼心或便利之處，避免刻板印象"></textarea>
+
+    <button onclick="generatePrompt()">生成文化補充卡指令</button>
+    <pre id="output">輸入文化主題後按「生成文化補充卡指令」。</pre>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const topic = document.getElementById("topic").value.trim() || "台灣日常生活文化";
+      const level = document.getElementById("level").value;
+      const focus = document.getElementById("focus").value.trim() || "客觀、友善、具跨文化比較價值";
+
+      const prompt = `請為對外華語課堂設計一張「文化背景補充卡」：
+
+- 主題：${topic}
+- 學生程度：${level}
+- 教學重點：${focus}
+
+請包含：
+1. 簡短的文化現象說明（約 120～180 字，語氣客觀友善、不誇大或刻板化）
+2. 2 個實用的生活小提醒（幫助外國人在當地生活更自在）
+3. 2 個適合課堂交流的跨文化討論問題（引導學生分享自己國家的經驗）`;
+
+      document.getElementById("output").textContent = prompt;
+    }
+  </script>
+</body>
+</html>
